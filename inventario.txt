@@ -1,0 +1,52 @@
+drop database if exist invenario;
+create database inventario;
+use inventario;
+create table clientes(
+	id_cliente int not null auto_increment primary key,
+	nombre varchar(128) not null,
+	usuario varchar(128) not null,
+    contraseña varchar(240) not null,
+    tipo int not null
+);
+
+create table articulos(
+	id_art int not null auto_increment primary key,
+	nombre varchar(128) not null,
+    descripcion varchar(240) not null,
+	fecha_compra date not null,
+    precio int not null,
+	factura varchar(128) not null,
+	garantia varchar(24) not null,
+	marca varchar(128) not null
+);
+
+create table inventarios(
+	id_cliente int not null,
+	id_art int not null
+);
+
+insert into clientes (nombre,usuario,contraseña,tipo) VALUES('Juan Alberto', 'Juanes', 'JUAN','1');
+insert into clientes (nombre,usuario,contraseña,tipo) VALUES('Joan Vega', 'JoVe', '023','1');
+insert into clientes (nombre,usuario,contraseña,tipo) VALUES('Luis Alfonso', 'ADMIN', '1234','0');
+
+insert into articulos (nombre,descripcion,fecha_compra,precio,marca,garantia,factura) VALUES('TV','Television de segunda mano','2020-01-13',6199,'LG','si','factura_tv1.pdf');
+insert into articulos (nombre,descripcion,fecha_compra,precio,marca,garantia,factura) VALUES('TV','Television nueva con bluetooth','2017-07-02',11299,'Sony','no','factura_tv2.pdf');
+insert into articulos (nombre,descripcion,fecha_compra,precio,marca,garantia,factura) VALUES('Auto','Camioneta roja de segunda mano, con detalles','2016-11-23',306199,'Nissan','no','factura_auto1.pdf');
+insert into articulos (nombre,descripcion,fecha_compra,precio,marca,garantia,factura) VALUES('Auto','Automovil negro economico','2010-05-17',200000,'Toyota','si','factura_auto2.pdf');
+insert into articulos (nombre,descripcion,fecha_compra,precio,marca,garantia,factura) VALUES('Consola','Playstation 5 edicion limitada con lector de cds','2022-08-19',6199,'Sony','si','factura_play2.pdf');
+insert into articulos (nombre,descripcion,fecha_compra,precio,marca,garantia,factura) VALUES('Consola','xbox one','2023-12-25',6199,'Microsoft','no','factura_x2.pdf');
+
+insert into inventarios (id_cliente, id_art) select clientes.id_cliente, articulos.id_art from clientes,articulos where clientes.nombre='Juan Alberto' and articulos.id_art=1;
+insert into inventarios (id_cliente, id_art) select clientes.id_cliente, articulos.id_art from clientes,articulos where clientes.nombre='Juan Alberto' and articulos.id_art=2;
+insert into inventarios (id_cliente, id_art) select clientes.id_cliente, articulos.id_art from clientes,articulos where clientes.nombre='Juan Alberto' and articulos.id_art=5;
+insert into inventarios (id_cliente, id_art) select clientes.id_cliente, articulos.id_art from clientes,articulos where clientes.nombre='Juan Alberto' and articulos.id_art=3;
+insert into inventarios (id_cliente, id_art) select clientes.id_cliente, articulos.id_art from clientes,articulos where clientes.nombre='Joan Vega' and articulos.id_art=4;
+insert into inventarios (id_cliente, id_art) select clientes.id_cliente, articulos.id_art from clientes,articulos where clientes.nombre='Joan Vega' and articulos.id_art=1;
+insert into inventarios (id_cliente, id_art) select clientes.id_cliente, articulos.id_art from clientes,articulos where clientes.nombre='Joan Vega' and articulos.id_art=2;
+insert into inventarios (id_cliente, id_art) select clientes.id_cliente, articulos.id_art from clientes,articulos where clientes.nombre='Luis Alfonso' and articulos.id_art=3;
+insert into inventarios (id_cliente, id_art) select clientes.id_cliente, articulos.id_art from clientes,articulos where clientes.nombre='Luis Alfonso' and articulos.id_art=4;
+insert into inventarios (id_cliente, id_art) select clientes.id_cliente, articulos.id_art from clientes,articulos where clientes.nombre='Luis Alfonso' and articulos.id_art=6;
+
+UPDATE articulos 
+SET fecha_compra="2020-10-30" 
+WHERE id_art=2; 
